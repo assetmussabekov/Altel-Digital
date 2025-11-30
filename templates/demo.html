@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Social Media Moderation Bot - Live Demo</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="{{ url_for('static', filename='style.css') }}" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1><i class="fas fa-robot"></i> AI Social Media Moderation Bot</h1>
+                <p class="subtitle">Live Demo - Real-time parsing and analysis of social media comments</p>
+            </div>
+        </header>
+
+        <!-- Main content -->
+        <main class="main-content">
+            <!-- Platform selection -->
+            <section class="platform-selection">
+                <h2><i class="fas fa-globe"></i> Select Platform for Demo</h2>
+                <div class="platform-grid">
+                    {% for platform, url in platforms.items() %}
+                    <div class="platform-card" data-platform="{{ platform }}" data-url="{{ url }}">
+                        <div class="platform-icon">
+                            {% if 'instagram' in platform.lower() %}
+                                <i class="fab fa-instagram"></i>
+                            {% elif 'facebook' in platform.lower() %}
+                                <i class="fab fa-facebook"></i>
+                            {% elif 'vk' in platform.lower() %}
+                                <i class="fab fa-vk"></i>
+                            {% elif 'youtube' in platform.lower() %}
+                                <i class="fab fa-youtube"></i>
+                            {% else %}
+                                <i class="fas fa-share-alt"></i>
+                            {% endif %}
+                        </div>
+                        <h3>{{ platform }}</h3>
+                        <p class="platform-url">{{ url }}</p>
+                        <button class="demo-btn" onclick="startDemo('{{ platform }}', '{{ url }}')">
+                            <i class="fas fa-play"></i> Start Demo
+                        </button>
+                    </div>
+                    {% endfor %}
+                </div>
+            </section>
+
+            <!-- Progress section -->
+            <section class="progress-section" id="progressSection" style="display: none;">
+                <h2><i class="fas fa-cogs"></i> Processing Status</h2>
+                <div class="progress-container">
+                    <div class="progress-info">
+                        <div class="current-step" id="currentStep">Initializing...</div>
+                        <div class="progress-percent" id="progressPercent">0%</div>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                </div>
+                <div class="demo-info" id="demoInfo"></div>
+            </section>
+
+            <!-- Results -->
+            <section class="results-section" id="resultsSection" style="display: none;">
+                <h2><i class="fas fa-chart-bar"></i> Analysis Results</h2>
+                <div class="results-container">
+                    <div class="results-summary" id="resultsSummary"></div>
+                    <div class="results-details" id="resultsDetails"></div>
+                    <div class="comments-preview" id="commentsPreview"></div>
+                </div>
+            </section>
+
+            <!-- Statistics -->
+            <section class="stats-section" id="statsSection" style="display: none;">
+                <h2><i class="fas fa-chart-pie"></i> Statistics</h2>
+                <div class="stats-grid" id="statsGrid"></div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>&copy; 2025 AI Social Media Moderation Bot ALTEL/TELE2</p>
+            <p>Live Demo - Real-time parsing and analysis</p>
+        </footer>
+    </div>
+
+    <!-- Modal for comments -->
+    <div class="modal" id="commentsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-comments"></i> Comments</h3>
+                <button class="close-btn" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body" id="modalComments"></div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
